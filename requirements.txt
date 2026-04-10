@@ -1,0 +1,12 @@
+open-interpreter
+streamlit
+streamlit
+streamlit-chat
+pyautogui
+pillow
+requests
+openai
+anthropic
+pyinstaller
+streamlit-desktop-app
+pandas

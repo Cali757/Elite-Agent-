@@ -1,0 +1,427 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260409205324
+Username: DESKTOP-PGCMVFO\pp
+RunAs User: DESKTOP-PGCMVFO\pp
+Configuration Name: 
+Machine: DESKTOP-PGCMVFO (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell -ExecutionPolicy Bypass -File .\setup_and_build.ps1
+Process ID: 4868
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+==== EliteAgent rebuild started ====
+Project root: C:\VyEliteAgent
+Log file: C:\VyEliteAgent\build_log.txt
+
+==== Python embedded runtime already present ====
+Skipping download because python311 already exists.
+
+==== Pip bootstrap already present ====
+
+==== Ensuring pip exists in embedded runtime ====
+Collecting pip
+  Using cached pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+Using cached pip-26.0.1-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.0.1
+    Uninstalling pip-26.0.1:
+      Successfully uninstalled pip-26.0.1
+  WARNING: The scripts pip.exe, pip3.11.exe and pip3.exe are installed in 'C:\VyEliteAgent\python311\Scripts' which is n
+ot on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed pip-26.0.1
+
+==== Virtual environment already present ====
+Skipping venv creation because .venv already exists.
+
+==== Upgrading build tooling ====
+Requirement already satisfied: pip in .\.venv\Lib\site-packages (26.0.1)
+Requirement already satisfied: wheel in .\.venv\Lib\site-packages (0.46.3)
+Requirement already satisfied: setuptools in .\.venv\Lib\site-packages (82.0.1)
+Requirement already satisfied: packaging>=24.0 in .\.venv\Lib\site-packages (from wheel) (26.0)
+
+==== Installing EliteAgent dependencies ====
+Requirement already satisfied: open-interpreter in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (
+line 1)) (0.4.3)
+Requirement already satisfied: streamlit in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 2)
+) (1.56.0)
+Requirement already satisfied: streamlit-chat in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (li
+ne 4)) (0.1.1)
+Requirement already satisfied: pyautogui in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 5)
+) (0.9.54)
+Requirement already satisfied: pillow in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 6)) (
+12.2.0)
+Requirement already satisfied: requests in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 7))
+ (2.33.1)
+Requirement already satisfied: openai in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 8)) (
+2.31.0)
+Requirement already satisfied: anthropic in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 9)
+) (0.37.1)
+Requirement already satisfied: pyinstaller in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line
+10)) (6.19.0)
+Requirement already satisfied: streamlit-desktop-app in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.
+txt (line 11)) (0.3.4)
+Requirement already satisfied: pandas in .\.venv\Lib\site-packages (from -r C:\VyEliteAgent\requirements.txt (line 12))
+(3.0.2)
+Requirement already satisfied: astor<0.9.0,>=0.8.1 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAge
+nt\requirements.txt (line 1)) (0.8.1)
+Requirement already satisfied: git-python<2.0.0,>=1.0.3 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (1.0.3)
+Requirement already satisfied: google-generativeai<0.8.0,>=0.7.1 in .\.venv\Lib\site-packages (from open-interpreter->-r
+ C:\VyEliteAgent\requirements.txt (line 1)) (0.7.2)
+Requirement already satisfied: html2image<3.0.0.0,>=2.0.4.3 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\V
+yEliteAgent\requirements.txt (line 1)) (2.0.7)
+Requirement already satisfied: html2text<2025.0.0,>=2024.2.26 in .\.venv\Lib\site-packages (from open-interpreter->-r C:
+\VyEliteAgent\requirements.txt (line 1)) (2024.2.26)
+Requirement already satisfied: inquirer<4.0.0,>=3.1.3 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElite
+Agent\requirements.txt (line 1)) (3.4.1)
+Requirement already satisfied: ipykernel<7.0.0,>=6.26.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (6.31.0)
+Requirement already satisfied: jupyter-client<9.0.0,>=8.6.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\V
+yEliteAgent\requirements.txt (line 1)) (8.8.0)
+Requirement already satisfied: litellm<2.0.0,>=1.41.26 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElit
+eAgent\requirements.txt (line 1)) (1.83.0)
+Requirement already satisfied: matplotlib<4.0.0,>=3.8.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (3.10.8)
+Requirement already satisfied: nltk<4.0.0,>=3.8.1 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAgen
+t\requirements.txt (line 1)) (3.9.4)
+Requirement already satisfied: platformdirs<5.0.0,>=4.2.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyE
+liteAgent\requirements.txt (line 1)) (4.9.6)
+Requirement already satisfied: psutil<6.0.0,>=5.9.6 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAg
+ent\requirements.txt (line 1)) (5.9.8)
+Requirement already satisfied: pydantic<3.0.0,>=2.6.4 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElite
+Agent\requirements.txt (line 1)) (2.12.5)
+Requirement already satisfied: pyperclip<2.0.0,>=1.9.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElit
+eAgent\requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: pyreadline3<4.0.0,>=3.4.1 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEl
+iteAgent\requirements.txt (line 1)) (3.5.4)
+Requirement already satisfied: pyyaml<7.0.0,>=6.0.1 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAg
+ent\requirements.txt (line 1)) (6.0.3)
+Requirement already satisfied: rich<14.0.0,>=13.4.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAg
+ent\requirements.txt (line 1)) (13.9.4)
+Requirement already satisfied: selenium<5.0.0,>=4.24.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElit
+eAgent\requirements.txt (line 1)) (4.42.0)
+Requirement already satisfied: send2trash<2.0.0,>=1.8.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (1.8.3)
+Requirement already satisfied: setuptools in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAgent\requir
+ements.txt (line 1)) (82.0.1)
+Requirement already satisfied: shortuuid<2.0.0,>=1.0.13 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (1.0.13)
+Requirement already satisfied: six<2.0.0,>=1.16.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAgen
+t\requirements.txt (line 1)) (1.17.0)
+Requirement already satisfied: starlette<0.38.0,>=0.37.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEl
+iteAgent\requirements.txt (line 1)) (0.37.2)
+Requirement already satisfied: tiktoken<0.8.0,>=0.7.0 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyElite
+Agent\requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: tokentrim<0.2.0,>=0.1.13 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEli
+teAgent\requirements.txt (line 1)) (0.1.13)
+Requirement already satisfied: toml<0.11.0,>=0.10.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAg
+ent\requirements.txt (line 1)) (0.10.2)
+Requirement already satisfied: typer<0.13.0,>=0.12.5 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteA
+gent\requirements.txt (line 1)) (0.12.5)
+Requirement already satisfied: webdriver-manager<5.0.0,>=4.0.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C
+:\VyEliteAgent\requirements.txt (line 1)) (4.0.2)
+Requirement already satisfied: wget<4.0,>=3.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAgent\re
+quirements.txt (line 1)) (3.2)
+Requirement already satisfied: yaspin<4.0.0,>=3.0.2 in .\.venv\Lib\site-packages (from open-interpreter->-r C:\VyEliteAg
+ent\requirements.txt (line 1)) (3.4.0)
+Requirement already satisfied: anyio<5,>=3.5.0 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\requirem
+ents.txt (line 9)) (4.13.0)
+Requirement already satisfied: distro<2,>=1.7.0 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\require
+ments.txt (line 9)) (1.9.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\require
+ments.txt (line 9)) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.4.0 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\requirem
+ents.txt (line 9)) (0.13.0)
+Requirement already satisfied: sniffio in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\requirements.txt
+ (line 9)) (1.3.1)
+Requirement already satisfied: tokenizers>=0.13.0 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgent\requi
+rements.txt (line 9)) (0.22.2)
+Requirement already satisfied: typing-extensions<5,>=4.7 in .\.venv\Lib\site-packages (from anthropic->-r C:\VyEliteAgen
+t\requirements.txt (line 9)) (4.15.0)
+Requirement already satisfied: idna>=2.8 in .\.venv\Lib\site-packages (from anyio<5,>=3.5.0->anthropic->-r C:\VyEliteAge
+nt\requirements.txt (line 9)) (3.11)
+Requirement already satisfied: gitpython in .\.venv\Lib\site-packages (from git-python<2.0.0,>=1.0.3->open-interpreter->
+-r C:\VyEliteAgent\requirements.txt (line 1)) (3.1.46)
+Requirement already satisfied: google-ai-generativelanguage==0.6.6 in .\.venv\Lib\site-packages (from google-generativea
+i<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.6.6)
+Requirement already satisfied: google-api-core in .\.venv\Lib\site-packages (from google-generativeai<0.8.0,>=0.7.1->ope
+n-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.30.3)
+Requirement already satisfied: google-api-python-client in .\.venv\Lib\site-packages (from google-generativeai<0.8.0,>=0
+.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.194.0)
+Requirement already satisfied: google-auth>=2.15.0 in .\.venv\Lib\site-packages (from google-generativeai<0.8.0,>=0.7.1-
+>open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.49.2)
+Requirement already satisfied: protobuf in .\.venv\Lib\site-packages (from google-generativeai<0.8.0,>=0.7.1->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.25.9)
+Requirement already satisfied: tqdm in .\.venv\Lib\site-packages (from google-generativeai<0.8.0,>=0.7.1->open-interpret
+er->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.67.3)
+Requirement already satisfied: proto-plus<2.0.0dev,>=1.22.3 in .\.venv\Lib\site-packages (from google-ai-generativelangu
+age==0.6.6->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.27.2)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.63.2 in .\.venv\Lib\site-packages (from google-api-cor
+e->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.74.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in .\.venv\Lib\site-packages (from requests->-r C:\VyEliteAgent\
+requirements.txt (line 7)) (3.4.7)
+Requirement already satisfied: urllib3<3,>=1.26 in .\.venv\Lib\site-packages (from requests->-r C:\VyEliteAgent\requirem
+ents.txt (line 7)) (2.6.3)
+Requirement already satisfied: certifi>=2023.5.7 in .\.venv\Lib\site-packages (from requests->-r C:\VyEliteAgent\require
+ments.txt (line 7)) (2026.2.25)
+Requirement already satisfied: grpcio<2.0.0,>=1.33.2 in .\.venv\Lib\site-packages (from google-api-core[grpc]!=2.0.*,!=2
+.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-generativela
+nguage==0.6.6->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.80.
+0)
+Requirement already satisfied: grpcio-status<2.0.0,>=1.33.2 in .\.venv\Lib\site-packages (from google-api-core[grpc]!=2.
+0.*,!=2.1.*,!=2.10.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,!=2.8.*,!=2.9.*,<3.0.0dev,>=1.34.1->google-ai-gener
+ativelanguage==0.6.6->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1))
+ (1.62.3)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in .\.venv\Lib\site-packages (from google-auth>=2.15.0->google-gene
+rativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: cryptography>=38.0.3 in .\.venv\Lib\site-packages (from google-auth>=2.15.0->google-gener
+ativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (46.0.7)
+Requirement already satisfied: websocket-client~=1.0 in .\.venv\Lib\site-packages (from html2image<3.0.0.0,>=2.0.4.3->op
+en-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: httpcore==1.* in .\.venv\Lib\site-packages (from httpx<1,>=0.23.0->anthropic->-r C:\VyEli
+teAgent\requirements.txt (line 9)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in .\.venv\Lib\site-packages (from httpcore==1.*->httpx<1,>=0.23.0->anthropic->
+-r C:\VyEliteAgent\requirements.txt (line 9)) (0.16.0)
+Requirement already satisfied: blessed>=1.19.0 in .\.venv\Lib\site-packages (from inquirer<4.0.0,>=3.1.3->open-interpret
+er->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.38.0)
+Requirement already satisfied: editor>=1.6.0 in .\.venv\Lib\site-packages (from inquirer<4.0.0,>=3.1.3->open-interpreter
+->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.7.0)
+Requirement already satisfied: readchar>=4.2.0 in .\.venv\Lib\site-packages (from inquirer<4.0.0,>=3.1.3->open-interpret
+er->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.2.2)
+Requirement already satisfied: comm>=0.1.1 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interpreter
+->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.2.3)
+Requirement already satisfied: debugpy>=1.6.5 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interpre
+ter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.8.20)
+Requirement already satisfied: ipython>=7.23.1 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interpr
+eter->-r C:\VyEliteAgent\requirements.txt (line 1)) (9.10.1)
+Requirement already satisfied: jupyter-core!=5.0.*,>=4.12 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->o
+pen-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (5.9.1)
+Requirement already satisfied: matplotlib-inline>=0.1 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-
+interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.2.1)
+Requirement already satisfied: nest-asyncio>=1.4 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: packaging>=22 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interpret
+er->-r C:\VyEliteAgent\requirements.txt (line 1)) (26.0)
+Requirement already satisfied: pyzmq>=25 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interpreter->
+-r C:\VyEliteAgent\requirements.txt (line 1)) (27.1.0)
+Requirement already satisfied: tornado>=6.2 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interprete
+r->-r C:\VyEliteAgent\requirements.txt (line 1)) (6.5.5)
+Requirement already satisfied: traitlets>=5.4.0 in .\.venv\Lib\site-packages (from ipykernel<7.0.0,>=6.26.0->open-interp
+reter->-r C:\VyEliteAgent\requirements.txt (line 1)) (5.14.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in .\.venv\Lib\site-packages (from jupyter-client<9.0.0,>=8.6.0->o
+pen-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.9.0.post0)
+Requirement already satisfied: aiohttp>=3.10 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->open-interprete
+r->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.13.5)
+Requirement already satisfied: click in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->open-interpreter->-r C:
+\VyEliteAgent\requirements.txt (line 1)) (8.3.2)
+Requirement already satisfied: fastuuid>=0.13.0 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->open-interpr
+eter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.14.0)
+Requirement already satisfied: importlib-metadata>=6.8.0 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->ope
+n-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (9.0.0)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.2 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->open-int
+erpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: jsonschema<5.0.0,>=4.23.0 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->ope
+n-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.26.0)
+Requirement already satisfied: python-dotenv>=0.2.0 in .\.venv\Lib\site-packages (from litellm<2.0.0,>=1.41.26->open-int
+erpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.2.2)
+Requirement already satisfied: MarkupSafe>=2.0 in .\.venv\Lib\site-packages (from jinja2<4.0.0,>=3.1.2->litellm<2.0.0,>=
+1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.0.3)
+Requirement already satisfied: attrs>=22.2.0 in .\.venv\Lib\site-packages (from jsonschema<5.0.0,>=4.23.0->litellm<2.0.0
+,>=1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in .\.venv\Lib\site-packages (from jsonschema<5.0.0,
+>=4.23.0->litellm<2.0.0,>=1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in .\.venv\Lib\site-packages (from jsonschema<5.0.0,>=4.23.0->litellm
+<2.0.0,>=1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in .\.venv\Lib\site-packages (from jsonschema<5.0.0,>=4.23.0->litellm<2.0
+.0,>=1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.30.0)
+Requirement already satisfied: contourpy>=1.0.1 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-interp
+reter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-interprete
+r->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.62.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.5.0)
+Requirement already satisfied: numpy>=1.23 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-interpreter
+->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.4.4)
+Requirement already satisfied: pyparsing>=3 in .\.venv\Lib\site-packages (from matplotlib<4.0.0,>=3.8.2->open-interprete
+r->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.3.2)
+Requirement already satisfied: joblib in .\.venv\Lib\site-packages (from nltk<4.0.0,>=3.8.1->open-interpreter->-r C:\VyE
+liteAgent\requirements.txt (line 1)) (1.5.3)
+Requirement already satisfied: regex>=2021.8.3 in .\.venv\Lib\site-packages (from nltk<4.0.0,>=3.8.1->open-interpreter->
+-r C:\VyEliteAgent\requirements.txt (line 1)) (2026.4.4)
+Requirement already satisfied: annotated-types>=0.6.0 in .\.venv\Lib\site-packages (from pydantic<3.0.0,>=2.6.4->open-in
+terpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in .\.venv\Lib\site-packages (from pydantic<3.0.0,>=2.6.4->open-int
+erpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.41.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in .\.venv\Lib\site-packages (from pydantic<3.0.0,>=2.6.4->open-
+interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: markdown-it-py>=2.2.0 in .\.venv\Lib\site-packages (from rich<14.0.0,>=13.4.2->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in .\.venv\Lib\site-packages (from rich<14.0.0,>=13.4.2->open-int
+erpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: trio<1.0,>=0.31.0 in .\.venv\Lib\site-packages (from selenium<5.0.0,>=4.24.0->open-interp
+reter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.33.0)
+Requirement already satisfied: trio-websocket<1.0,>=0.12.2 in .\.venv\Lib\site-packages (from selenium<5.0.0,>=4.24.0->o
+pen-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.12.2)
+Requirement already satisfied: sortedcontainers in .\.venv\Lib\site-packages (from trio<1.0,>=0.31.0->selenium<5.0.0,>=4
+.24.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.4.0)
+Requirement already satisfied: outcome in .\.venv\Lib\site-packages (from trio<1.0,>=0.31.0->selenium<5.0.0,>=4.24.0->op
+en-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.3.0.post0)
+Requirement already satisfied: cffi>=1.14 in .\.venv\Lib\site-packages (from trio<1.0,>=0.31.0->selenium<5.0.0,>=4.24.0-
+>open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.0.0)
+Requirement already satisfied: wsproto>=0.14 in .\.venv\Lib\site-packages (from trio-websocket<1.0,>=0.12.2->selenium<5.
+0.0,>=4.24.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.3.2)
+Requirement already satisfied: shellingham>=1.3.0 in .\.venv\Lib\site-packages (from typer<0.13.0,>=0.12.5->open-interpr
+eter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.5.4)
+Requirement already satisfied: pysocks!=1.5.7,<2.0,>=1.5.6 in .\.venv\Lib\site-packages (from urllib3[socks]<3.0,>=2.6.3
+->selenium<5.0.0,>=4.24.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.7.1)
+Requirement already satisfied: termcolor<4.0,>=3.2 in .\.venv\Lib\site-packages (from yaspin<4.0.0,>=3.0.2->open-interpr
+eter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.3.0)
+Requirement already satisfied: altair!=5.4.0,!=5.4.1,<7,>=4.0 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyElit
+eAgent\requirements.txt (line 2)) (6.0.0)
+Requirement already satisfied: blinker<2,>=1.5.0 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requir
+ements.txt (line 2)) (1.9.0)
+Requirement already satisfied: cachetools<8,>=5.5 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requi
+rements.txt (line 2)) (7.0.5)
+Requirement already satisfied: pydeck<1,>=0.8.0b4 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requi
+rements.txt (line 2)) (0.9.1)
+Requirement already satisfied: pyarrow>=7.0 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requirement
+s.txt (line 2)) (23.0.1)
+Requirement already satisfied: tenacity<10,>=8.1.0 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requ
+irements.txt (line 2)) (9.1.4)
+Requirement already satisfied: watchdog<7,>=2.1.5 in .\.venv\Lib\site-packages (from streamlit->-r C:\VyEliteAgent\requi
+rements.txt (line 2)) (6.0.0)
+Requirement already satisfied: tzdata in .\.venv\Lib\site-packages (from pandas->-r C:\VyEliteAgent\requirements.txt (li
+ne 12)) (2026.1)
+Requirement already satisfied: narwhals>=1.27.1 in .\.venv\Lib\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=4.0->strea
+mlit->-r C:\VyEliteAgent\requirements.txt (line 2)) (2.19.0)
+Requirement already satisfied: colorama in .\.venv\Lib\site-packages (from click->litellm<2.0.0,>=1.41.26->open-interpre
+ter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: gitdb<5,>=4.0.1 in .\.venv\Lib\site-packages (from gitpython->git-python<2.0.0,>=1.0.3->o
+pen-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.0.12)
+Requirement already satisfied: smmap<6,>=3.0.1 in .\.venv\Lib\site-packages (from gitdb<5,>=4.0.1->gitpython->git-python
+<2.0.0,>=1.0.3->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (5.0.3)
+Requirement already satisfied: pymsgbox in .\.venv\Lib\site-packages (from pyautogui->-r C:\VyEliteAgent\requirements.tx
+t (line 5)) (2.0.1)
+Requirement already satisfied: pytweening>=1.0.4 in .\.venv\Lib\site-packages (from pyautogui->-r C:\VyEliteAgent\requir
+ements.txt (line 5)) (1.2.0)
+Requirement already satisfied: pyscreeze>=0.1.21 in .\.venv\Lib\site-packages (from pyautogui->-r C:\VyEliteAgent\requir
+ements.txt (line 5)) (1.0.1)
+Requirement already satisfied: pygetwindow>=0.0.5 in .\.venv\Lib\site-packages (from pyautogui->-r C:\VyEliteAgent\requi
+rements.txt (line 5)) (0.0.9)
+Requirement already satisfied: mouseinfo in .\.venv\Lib\site-packages (from pyautogui->-r C:\VyEliteAgent\requirements.t
+xt (line 5)) (0.1.3)
+Requirement already satisfied: altgraph in .\.venv\Lib\site-packages (from pyinstaller->-r C:\VyEliteAgent\requirements.
+txt (line 10)) (0.17.5)
+Requirement already satisfied: pefile>=2022.5.30 in .\.venv\Lib\site-packages (from pyinstaller->-r C:\VyEliteAgent\requ
+irements.txt (line 10)) (2024.8.26)
+Requirement already satisfied: pyinstaller-hooks-contrib>=2026.0 in .\.venv\Lib\site-packages (from pyinstaller->-r C:\V
+yEliteAgent\requirements.txt (line 10)) (2026.4)
+Requirement already satisfied: pywin32-ctypes>=0.2.1 in .\.venv\Lib\site-packages (from pyinstaller->-r C:\VyEliteAgent\
+requirements.txt (line 10)) (0.2.3)
+Requirement already satisfied: pywebview<6.0.0,>=5.3.2 in .\.venv\Lib\site-packages (from streamlit-desktop-app->-r C:\V
+yEliteAgent\requirements.txt (line 11)) (5.4)
+Requirement already satisfied: pythonnet in .\.venv\Lib\site-packages (from pywebview<6.0.0,>=5.3.2->streamlit-desktop-a
+pp->-r C:\VyEliteAgent\requirements.txt (line 11)) (3.0.5)
+Requirement already satisfied: proxy_tools in .\.venv\Lib\site-packages (from pywebview<6.0.0,>=5.3.2->streamlit-desktop
+-app->-r C:\VyEliteAgent\requirements.txt (line 11)) (0.1.0)
+Requirement already satisfied: bottle in .\.venv\Lib\site-packages (from pywebview<6.0.0,>=5.3.2->streamlit-desktop-app-
+>-r C:\VyEliteAgent\requirements.txt (line 11)) (0.13.4)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>
+=1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>=1.41.2
+6->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>=1.41.
+26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>=1.4
+1.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (6.7.1)
+Requirement already satisfied: propcache>=0.2.0 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>=1.41.2
+6->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in .\.venv\Lib\site-packages (from aiohttp>=3.10->litellm<2.0.0,>=1.41.
+26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.23.0)
+Requirement already satisfied: wcwidth>=0.6 in .\.venv\Lib\site-packages (from blessed>=1.19.0->inquirer<4.0.0,>=3.1.3->
+open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.6.0)
+Requirement already satisfied: jinxed>=1.4.0 in .\.venv\Lib\site-packages (from blessed>=1.19.0->inquirer<4.0.0,>=3.1.3-
+>open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.4.0)
+Requirement already satisfied: pycparser in .\.venv\Lib\site-packages (from cffi>=1.14->trio<1.0,>=0.31.0->selenium<5.0.
+0,>=4.24.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.0)
+Requirement already satisfied: runs in .\.venv\Lib\site-packages (from editor>=1.6.0->inquirer<4.0.0,>=3.1.3->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: xmod in .\.venv\Lib\site-packages (from editor>=1.6.0->inquirer<4.0.0,>=3.1.3->open-inter
+preter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: zipp>=3.20 in .\.venv\Lib\site-packages (from importlib-metadata>=6.8.0->litellm<2.0.0,>=
+1.41.26->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.23.0)
+Requirement already satisfied: decorator>=4.3.2 in .\.venv\Lib\site-packages (from ipython>=7.23.1->ipykernel<7.0.0,>=6.
+26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (5.2.1)
+Requirement already satisfied: ipython-pygments-lexers>=1.0.0 in .\.venv\Lib\site-packages (from ipython>=7.23.1->ipyker
+nel<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.1.1)
+Requirement already satisfied: jedi>=0.18.1 in .\.venv\Lib\site-packages (from ipython>=7.23.1->ipykernel<7.0.0,>=6.26.0
+->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.19.2)
+Requirement already satisfied: prompt_toolkit<3.1.0,>=3.0.41 in .\.venv\Lib\site-packages (from ipython>=7.23.1->ipykern
+el<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.0.52)
+Requirement already satisfied: stack_data>=0.6.0 in .\.venv\Lib\site-packages (from ipython>=7.23.1->ipykernel<7.0.0,>=6
+.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.6.3)
+Requirement already satisfied: parso<0.9.0,>=0.8.4 in .\.venv\Lib\site-packages (from jedi>=0.18.1->ipython>=7.23.1->ipy
+kernel<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.8.6)
+Requirement already satisfied: ansicon in .\.venv\Lib\site-packages (from jinxed>=1.4.0->blessed>=1.19.0->inquirer<4.0.0
+,>=3.1.3->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (1.89.0)
+Requirement already satisfied: mdurl~=0.1 in .\.venv\Lib\site-packages (from markdown-it-py>=2.2.0->rich<14.0.0,>=13.4.2
+->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.1.2)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in .\.venv\Lib\site-packages (from pyasn1-modules>=0.2.1->google-aut
+h>=2.15.0->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.6.3)
+Requirement already satisfied: pyrect in .\.venv\Lib\site-packages (from pygetwindow>=0.0.5->pyautogui->-r C:\VyEliteAge
+nt\requirements.txt (line 5)) (0.2.0)
+Requirement already satisfied: executing>=1.2.0 in .\.venv\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->i
+pykernel<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (2.2.1)
+Requirement already satisfied: asttokens>=2.1.0 in .\.venv\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->i
+pykernel<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (3.0.1)
+Requirement already satisfied: pure-eval in .\.venv\Lib\site-packages (from stack_data>=0.6.0->ipython>=7.23.1->ipykerne
+l<7.0.0,>=6.26.0->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.2.3)
+Requirement already satisfied: huggingface-hub<2.0,>=0.16.4 in .\.venv\Lib\site-packages (from tokenizers>=0.13.0->anthr
+opic->-r C:\VyEliteAgent\requirements.txt (line 9)) (1.10.1)
+Requirement already satisfied: filelock>=3.10.0 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tokeniz
+ers>=0.13.0->anthropic->-r C:\VyEliteAgent\requirements.txt (line 9)) (3.25.2)
+Requirement already satisfied: fsspec>=2023.5.0 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tokeniz
+ers>=0.13.0->anthropic->-r C:\VyEliteAgent\requirements.txt (line 9)) (2026.3.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in .\.venv\Lib\site-packages (from huggingface-hub<2.0,>=0.16.4->tok
+enizers>=0.13.0->anthropic->-r C:\VyEliteAgent\requirements.txt (line 9)) (1.4.3)
+Requirement already satisfied: httplib2<1.0.0,>=0.19.0 in .\.venv\Lib\site-packages (from google-api-python-client->goog
+le-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.31.2)
+Requirement already satisfied: google-auth-httplib2<1.0.0,>=0.2.0 in .\.venv\Lib\site-packages (from google-api-python-c
+lient->google-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (0.3.1)
+Requirement already satisfied: uritemplate<5,>=3.0.1 in .\.venv\Lib\site-packages (from google-api-python-client->google
+-generativeai<0.8.0,>=0.7.1->open-interpreter->-r C:\VyEliteAgent\requirements.txt (line 1)) (4.2.0)
+Requirement already satisfied: clr_loader<0.3.0,>=0.2.7 in .\.venv\Lib\site-packages (from pythonnet->pywebview<6.0.0,>=
+5.3.2->streamlit-desktop-app->-r C:\VyEliteAgent\requirements.txt (line 11)) (0.2.10)
+
+==== Verifying Open Interpreter import (non-blocking) ====
+Interpreter verification failed: No module named 'pkg_resources'
+Traceback (most recent call last):
+  File "C:\VyEliteAgent\verify_interpreter.py", line 4, in <module>
+    from interpreter import interpreter
+  File "C:\VyEliteAgent\.venv\Lib\site-packages\interpreter\__init__.py", line 57, in <module>
+    from .core.async_core import AsyncInterpreter
+  File "C:\VyEliteAgent\.venv\Lib\site-packages\interpreter\core\async_core.py", line 17, in <module>
+    from .core import OpenInterpreter
+  File "C:\VyEliteAgent\.venv\Lib\site-packages\interpreter\core\core.py", line 12, in <module>
+    from ..terminal_interface.terminal_interface import terminal_interface
+  File "C:\VyEliteAgent\.venv\Lib\site-packages\interpreter\terminal_interface\terminal_interface.py", line 20, in <modu
+le>
+    from ..core.utils.system_debug_info import system_info
+  File "C:\VyEliteAgent\.venv\Lib\site-packages\interpreter\core\utils\system_debug_info.py", line 4, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+WARNING: Open Interpreter verification failed, but the build will continue.
+
+==== Attempting desktop-shell build first (non-blocking) ====
